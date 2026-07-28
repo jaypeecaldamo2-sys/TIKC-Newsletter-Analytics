@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Team Integrity Knowledge Center email newsletter analytics report for July 23, 2026." />
+  <meta name="theme-color" content="#070602" />
+  <meta name="robots" content="index,follow" />
+  <title>TIKC Email Newsletter Analytics — Jul 23, 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%23070602%22/><text x=%2250%22 y=%2262%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22%23EDC62B%22 font-family=%22Arial%22>T</text></svg>">
+  <style>
+    :root {
+      --gold: #D09E00; --gold-light: #EDC62B; --white: #FFFFFF;
+      --bg: #070602; --overlay: #0E0B04; --gray: #B6B6B6;
+      --gold-dim: rgba(208,158,0,0.15); --gold-border: rgba(208,158,0,0.30);
+      --gold-glow: rgba(237,198,43,0.06);
+      --green: #10B981; --red: #EF4444; --orange: #F59E0B; --blue: #5890FF;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--white); line-height: 1.6; }
+
+    /* ── HEADER ── */
+    header { background: var(--overlay); border-bottom: 2px solid var(--gold); padding: 28px 40px; display: flex; align-items: center; gap: 24px; }
+    header img.logo { height: 76px; width: auto; object-fit: contain; filter: drop-shadow(0 0 14px rgba(208,158,0,0.50)); }
+    .header-text h1 { font-size: 1.75rem; font-weight: 800; color: var(--gold-light); letter-spacing: 0.02em; }
+    .header-text p { color: var(--gray); font-size: 0.88rem; margin-top: 4px; }
+    .header-badge { margin-left: auto; background: var(--gold-dim); border: 1px solid var(--gold-border); border-radius: 10px; padding: 12px 22px; text-align: right; flex-shrink: 0; }
+    .header-badge .week { font-size: 1rem; font-weight: 700; color: var(--gold-light); }
+    .header-badge .gendate { font-size: 0.74rem; color: var(--gray); margin-top: 3px; }
+
+    /* ── MAIN ── */
+    main { max-width: 1200px; margin: 0 auto; padding: 44px 24px; }
+    section { margin-bottom: 56px; }
+    h2.section-title { font-size: 0.78rem; font-weight: 800; color: var(--gold); text-transform: uppercase; letter-spacing: 0.14em; border-left: 4px solid var(--gold); padding-left: 12px; margin-bottom: 24px; }
+
+    /* ── CAMPAIGN INFO ── */
+    .campaign-info { background: var(--overlay); border: 1px solid var(--gold-border); border-radius: 14px; padding: 24px 28px; }
+    .campaign-info h3 { font-size: 1.15rem; font-weight: 800; color: var(--gold-light); margin-bottom: 14px; line-height: 1.4; }
+    .campaign-meta { display: flex; flex-wrap: wrap; gap: 20px; }
+    .campaign-meta-item { font-size: 0.82rem; color: var(--gray); }
+    .campaign-meta-item b { color: var(--white); }
+    .status-badge { display: inline-block; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.40); color: #10B981; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; border-radius: 6px; padding: 2px 10px; }
+
+    /* ── KPI GRID ── */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+    .kpi-card { background: var(--overlay); border: 1px solid var(--gold-border); border-radius: 14px; padding: 22px 18px; text-align: center; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+    .kpi-card::before { content: ''; position: absolute; inset: 0; background: var(--gold-glow); pointer-events: none; }
+    .kpi-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(208,158,0,0.22); }
+    .kpi-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .kpi-value { font-size: 2.1rem; font-weight: 900; color: var(--gold-light); line-height: 1; }
+    .kpi-value.green { color: var(--green); }
+    .kpi-value.red   { color: var(--red); }
+    .kpi-label { font-size: 0.72rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.09em; margin-top: 7px; }
+    .kpi-sub { font-size: 0.71rem; color: var(--gold); margin-top: 5px; }
+
+    /* ── TABLE ── */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--gold-border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    thead tr { background: var(--gold); }
+    thead th { color: var(--bg); font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; padding: 12px 16px; text-align: left; font-size: 0.74rem; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid rgba(208,158,0,0.10); }
+    tbody tr:nth-child(even) { background: rgba(237,198,43,0.03); }
+    tbody tr:hover { background: rgba(237,198,43,0.07); }
+    tbody td { padding: 11px 16px; color: var(--white); }
+    td.muted { color: var(--gray); font-style: italic; }
+    td.peak  { color: var(--gold-light); font-weight: 800; }
+    td.good  { color: var(--green); font-weight: 700; }
+    td.warn  { color: var(--orange); font-weight: 700; }
+    td.bad   { color: var(--red); font-weight: 700; }
+    tfoot tr { background: rgba(208,158,0,0.13); border-top: 2px solid var(--gold); }
+    tfoot td { padding: 12px 16px; font-weight: 800; color: var(--gold-light); }
+
+    /* ── CHARTS ── */
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
+    .chart-card { background: var(--overlay); border: 1px solid var(--gold-border); border-radius: 14px; padding: 24px; }
+    .chart-title { font-size: 0.78rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 18px; }
+    .chart-card canvas { max-height: 260px; }
+    .chart-full { grid-column: 1 / -1; }
+
+    /* ── INSIGHTS ── */
+    .insight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+    .insight-card { background: var(--overlay); border-left: 4px solid var(--gold); border-radius: 0 11px 11px 0; padding: 16px 20px; transition: box-shadow 0.2s; }
+    .insight-card:hover { box-shadow: 0 4px 20px rgba(208,158,0,0.12); }
+    .insight-card.good { border-left-color: var(--green); }
+    .insight-card.warn { border-left-color: var(--orange); }
+    .insight-card.bad  { border-left-color: var(--red); }
+    .insight-icon  { font-size: 1.25rem; margin-bottom: 6px; }
+    .insight-title { font-size: 0.76rem; font-weight: 800; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px; }
+    .insight-body  { font-size: 0.83rem; color: var(--gray); line-height: 1.55; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--overlay); border-top: 1px solid var(--gold-border); padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.77rem; color: var(--gray); }
+    .footer-brand { color: var(--gold); font-weight: 700; font-size: 0.85rem; }
+    .footer-note  { font-style: italic; }
+    .chart-error  { display: none; margin: 16px 0; padding: 14px 16px; border: 1px solid var(--gold-border); border-radius: 10px; background: var(--gold-dim); color: var(--gold-light); font-size: 0.86rem; }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; align-items: flex-start; }
+      .header-badge { margin-left: 0; }
+      main { padding: 28px 14px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img class="logo"
+       src="https://msgsndr-private.storage.googleapis.com/locationPhotos/18221c42-99a6-4c33-bc0b-0b01a726aa95.png"
+       alt="Team Integrity Knowledge Center"
+       onerror="this.style.display='none'" />
+  <div class="header-text">
+    <h1>Email Newsletter Analytics Report</h1>
+    <p>Team Integrity Knowledge Center &nbsp;·&nbsp; Burr Ridge, IL</p>
+  </div>
+  <div class="header-badge">
+    <div class="week">Jul 23, 2026</div>
+    <div class="gendate">Generated July 29, 2026</div>
+  </div>
+</header>
+
+<main>
+  <div id="chartError" class="chart-error" role="alert">
+    Charts could not load. Please check your internet connection or allow cdn.jsdelivr.net, then refresh the page.
+  </div>
+
+  <!-- 1 · CAMPAIGN OVERVIEW -->
+  <section>
+    <h2 class="section-title">📧 Campaign Overview</h2>
+    <div class="campaign-info">
+      <h3>BREAKING: $1.15T Passed the House. Who Gets Paid?</h3>
+      <div class="campaign-meta">
+        <div class="campaign-meta-item"><b>Subject:</b> BREAKING: $1.15T Passed the House. Who Gets Paid?</div>
+        <div class="campaign-meta-item"><b>Date Sent:</b> July 23, 2026</div>
+        <div class="campaign-meta-item"><b>Status:</b> <span class="status-badge">✓ Complete</span></div>
+        <div class="campaign-meta-item"><b>Sending Domain:</b> mail.teamintegrityknowledgecenter.com</div>
+        <div class="campaign-meta-item"><b>Type:</b> Newsletter</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · KPI GRID -->
+  <section>
+    <h2 class="section-title">📊 Performance Overview</h2>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">📤</div>
+        <div class="kpi-value">10,848</div>
+        <div class="kpi-label">Total Sent</div>
+        <div class="kpi-sub">Contacts targeted</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">✅</div>
+        <div class="kpi-value green">8,976</div>
+        <div class="kpi-label">Delivered</div>
+        <div class="kpi-sub">82.7% delivery rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">❌</div>
+        <div class="kpi-value red">1,824</div>
+        <div class="kpi-label">Failed / Bounced</div>
+        <div class="kpi-sub">16.8% failure rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">👁️</div>
+        <div class="kpi-value">1,032</div>
+        <div class="kpi-label">Opened</div>
+        <div class="kpi-sub">11.5% open rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🖱️</div>
+        <div class="kpi-value">45</div>
+        <div class="kpi-label">Clicked</div>
+        <div class="kpi-sub">0.50% click rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🔗</div>
+        <div class="kpi-value">4.36%</div>
+        <div class="kpi-label">Click-to-Open Rate</div>
+        <div class="kpi-sub">Clicks ÷ Opens</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🚫</div>
+        <div class="kpi-value green">0</div>
+        <div class="kpi-label">Unsubscribed</div>
+        <div class="kpi-sub">0% unsub rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">⚠️</div>
+        <div class="kpi-value green">0</div>
+        <div class="kpi-label">Spam Complaints</div>
+        <div class="kpi-sub">0% complaint rate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · DETAILED STATS TABLE -->
+  <section>
+    <h2 class="section-title">📋 Detailed Statistics</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Count</th>
+            <th>Rate</th>
+            <th>Industry Benchmark</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>📤 Total Sent</td>
+            <td>10,848</td>
+            <td>100%</td>
+            <td>—</td>
+            <td class="muted">—</td>
+          </tr>
+          <tr>
+            <td>✅ Delivered</td>
+            <td>8,976</td>
+            <td>82.7%</td>
+            <td>&gt; 90% ideal</td>
+            <td class="warn">⚠ Below Target</td>
+          </tr>
+          <tr>
+            <td>❌ Failed / Bounced</td>
+            <td>1,824</td>
+            <td>16.8%</td>
+            <td>&lt; 5% ideal</td>
+            <td class="bad">🔴 High — Action Needed</td>
+          </tr>
+          <tr>
+            <td>🔴 Permanent Fails</td>
+            <td>0</td>
+            <td>0%</td>
+            <td>&lt; 2%</td>
+            <td class="good">✓ Excellent</td>
+          </tr>
+          <tr>
+            <td>🟡 Temporary Fails</td>
+            <td>0</td>
+            <td>0%</td>
+            <td>&lt; 3%</td>
+            <td class="good">✓ Excellent</td>
+          </tr>
+          <tr>
+            <td>👁️ Opened</td>
+            <td>1,032</td>
+            <td class="peak">11.5%</td>
+            <td>20 – 30% avg</td>
+            <td class="warn">⚠ Below Average</td>
+          </tr>
+          <tr>
+            <td>🖱️ Clicked</td>
+            <td>45</td>
+            <td>0.50%</td>
+            <td>2 – 5% avg</td>
+            <td class="bad">🔴 Low</td>
+          </tr>
+          <tr>
+            <td>🔗 Click-to-Open Rate</td>
+            <td>—</td>
+            <td>4.36%</td>
+            <td>10 – 20% avg</td>
+            <td class="warn">⚠ Below Average</td>
+          </tr>
+          <tr>
+            <td>🚫 Unsubscribed</td>
+            <td>0</td>
+            <td>0%</td>
+            <td>&lt; 0.5%</td>
+            <td class="good">✓ Excellent</td>
+          </tr>
+          <tr>
+            <td>⚠️ Spam Complaints</td>
+            <td>0</td>
+            <td>0%</td>
+            <td>&lt; 0.1%</td>
+            <td class="good">✓ Excellent</td>
+          </tr>
+          <tr>
+            <td>💬 Replied</td>
+            <td>0</td>
+            <td>0%</td>
+            <td>—</td>
+            <td class="muted">—</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">NET ENGAGEMENT (Opens + Clicks)</td>
+            <td>1,077</td>
+            <td colspan="2">Combined recipient interactions</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4 · VISUAL ANALYTICS -->
+  <section>
+    <h2 class="section-title">📈 Visual Analytics</h2>
+    <div class="chart-grid">
+
+      <div class="chart-card chart-full">
+        <div class="chart-title">Email Delivery Funnel — Sent → Delivered → Opened → Clicked</div>
+        <canvas id="chartFunnel" role="img" aria-label="Bar chart showing total sent, delivered, opened, and clicked emails"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">Delivery Breakdown</div>
+        <canvas id="chartDelivery" role="img" aria-label="Doughnut chart showing delivered and failed emails"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">Engagement Breakdown (of Delivered 8,976)</div>
+        <canvas id="chartEngagement" role="img" aria-label="Doughnut chart showing clicked, opened only, and unopened emails"></canvas>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5 · INSIGHTS -->
+  <section>
+    <h2 class="section-title">💡 Key Insights &amp; Recommendations</h2>
+    <div class="insight-grid">
+
+      <div class="insight-card good">
+        <div class="insight-icon">🎉</div>
+        <div class="insight-title">Zero Spam Complaints</div>
+        <div class="insight-body">No spam complaints were recorded — sender reputation is healthy and content remains relevant to your subscriber base.</div>
+      </div>
+
+      <div class="insight-card good">
+        <div class="insight-icon">✅</div>
+        <div class="insight-title">Zero Unsubscribes</div>
+        <div class="insight-body">Not a single unsubscribe from this send. Your list is engaged and the newsletter content is resonating with your audience.</div>
+      </div>
+
+      <div class="insight-card warn">
+        <div class="insight-icon">👁️</div>
+        <div class="insight-title">Open Rate Below Average</div>
+        <div class="insight-body">11.5% open rate is below the 20–30% industry average. Test different subject lines, preview text, or optimize send time (try Tue–Thu, 10 AM–2 PM).</div>
+      </div>
+
+      <div class="insight-card bad">
+        <div class="insight-icon">🖱️</div>
+        <div class="insight-title">Low Click-Through Rate</div>
+        <div class="insight-body">0.50% CTR is well below the 2–5% average. Reduce link count, add a single bold CTA button, and ensure the content leads naturally to one action.</div>
+      </div>
+
+      <div class="insight-card bad">
+        <div class="insight-icon">❌</div>
+        <div class="insight-title">High Failure Rate (16.8%)</div>
+        <div class="insight-body">1,824 emails failed to deliver. Run a list hygiene audit — remove hard bounces, validate addresses, and consider a re-engagement campaign for inactive contacts.</div>
+      </div>
+
+      <div class="insight-card warn">
+        <div class="insight-icon">📬</div>
+        <div class="insight-title">Delivery Rate Needs Attention</div>
+        <div class="insight-body">82.7% delivery rate is below the 90%+ ideal. Regularly purge invalid emails, set up double opt-in for new subscribers, and monitor your domain reputation.</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-brand">Team Integrity Knowledge Center</div>
+  <div class="footer-note">Email Newsletter Analytics · Campaign Sent: Jul 23, 2026 · Burr Ridge, IL</div>
+  <div>Generated July 29, 2026</div>
+</footer>
+
+<!-- Chart.js loaded last so it's available when the inline script runs -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+  (function () {
+    if (typeof Chart === 'undefined') {
+      document.getElementById('chartError').style.display = 'block';
+      return;
+    }
+
+    const GOLD   = '#D09E00';
+    const GOLD_L = '#EDC62B';
+    const GREEN  = '#10B981';
+    const RED    = '#EF4444';
+    const ORANGE = '#F59E0B';
+    const BLUE   = '#5890FF';
+    const GRAY   = '#B6B6B6';
+    const DARK   = '#0E0B04';
+    const GRID   = 'rgba(208,158,0,0.08)';
+
+    const axisDefaults = {
+      ticks: { color: GRAY },
+      grid:  { color: GRID }
+    };
+
+    /* ── Funnel Bar Chart ── */
+    new Chart(document.getElementById('chartFunnel'), {
+      type: 'bar',
+      data: {
+        labels: ['Total Sent', 'Delivered', 'Opened', 'Clicked'],
+        datasets: [{
+          label: 'Email Count',
+          data: [10848, 8976, 1032, 45],
+          backgroundColor: [BLUE, GREEN, GOLD_L, ORANGE],
+          borderRadius: 8,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ' ' + ctx.parsed.y.toLocaleString() + ' emails'
+            }
+          }
+        },
+        scales: {
+          x: axisDefaults,
+          y: { ...axisDefaults, ticks: { ...axisDefaults.ticks, callback: v => v.toLocaleString() } }
+        }
+      }
+    });
+
+    /* ── Delivery Donut ── */
+    new Chart(document.getElementById('chartDelivery'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Delivered (8,976)', 'Failed (1,824)'],
+        datasets: [{
+          data: [8976, 1824],
+          backgroundColor: [GREEN, RED],
+          borderColor: DARK,
+          borderWidth: 3
+        }]
+      },
+      options: {
+        cutout: '65%',
+        plugins: {
+          legend: { labels: { color: GRAY, font: { size: 12 } } }
+        }
+      }
+    });
+
+    /* ── Engagement Donut ── */
+    new Chart(document.getElementById('chartEngagement'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Clicked (45)', 'Opened Only (987)', 'Unopened (7,944)'],
+        datasets: [{
+          data: [45, 987, 7944],
+          backgroundColor: [ORANGE, GOLD_L, GRAY],
+          borderColor: DARK,
+          borderWidth: 3
+        }]
+      },
+      options: {
+        cutout: '65%',
+        plugins: {
+          legend: { labels: { color: GRAY, font: { size: 11 } } }
+        }
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
